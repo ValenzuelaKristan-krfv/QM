@@ -1,0 +1,27 @@
+{
+  "appId": "com.stylistondemand.app",
+  "appName": "Stylist On Demand",
+  "webDir": "build",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "Keyboard": {
+      "resize": "none"
+    },
+    "capacitor-assets": {
+      "assetsPath": "assets"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "backgroundColor": "#ffffff",
+      "showSpinner": false,
+      "androidSpinnerStyle": "small",
+      "iosSpinnerStyle": "small",
+      "splashFullScreen": true,
+      "splashImersive": true,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+fetchDoc("promos").then((res) => {
+    for (let x = 0; x < 20; x++) {
+    const payload = {
+        description: res?.data[0].description,
+        discountPercent: res?.data[0].discountPercent,
+        endDate: res?.data[0].endDate,
+        startDate: res?.data[0].startDate,
+        img: res?.data[0].img,
+        isActive: res?.data[0].isActive,
+        isDeleted: res?.data[0].isDeleted,
+        name: res?.data[0].name,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+    };
+
+    createDoc("promos", payload).then((res) => {
+        console.log(res);
+    });
+    }
+});
+
+const createDocTest = async () => {
+const res = await createDoc("promos", {
+    name: "Lorem Ipsum",
+    description:
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque eleifend aliquet erat ac volutpat. Integer interdum enim risus, non facilisis metus vestibulum eu. Mauris a eros eget odio pretium euismod et nec erat. Quisque vitae finibus dolor, quis ullamcorper nisi. Etiam nisi ipsum, egestas sit amet quam id, aliquet hendrerit est. Nullam sed nibh et ipsum cursus tempor. Ut auctor porttitor nulla, eu mollis elit dapibus non. Etiam sed nisi a erat euismod posuere egestas at dui. Phasellus leo eros, lobortis eu enim eu, dictum auctor augue. Cras nec ullamcorper augue.",
+    discountPercent: 10,
+    promoCode: generateRandomString(),
+    startDate: moment(new Date()).format("MM-DD-YYYY H:mm A"),
+    endDate: moment(new Date()).format("MM-DD-YYYY H:mm A"),
+    isActive: true,
+    isDeleted: false,
+    createdBy: "John Doe",
+    updatedBy: "John Doe",
+    img: "https://firebasestorage.googleapis.com/v0/b/stylist-on-demand.appspot.com/o/promos%2Fimages.jpeg?alt=media&token=b68bb926-f6e1-4704-bb15-07e1b376358e",
+});
+
+console.log(res);
+};
